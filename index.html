@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2859df">
+  <meta name="description" content="A local student project planner with a task checklist, beginner ideas, project guide, notes and sources.">
+  <title>Project Compass</title>
+  <link rel="icon" href="assets/compass.svg">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="icons.js"></script>
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a href="#planner" class="brand"><img src="assets/compass.svg" alt="" width="42" height="42">Project Compass</a>
+      <nav aria-label="Main">
+        <a href="#planner" aria-current="page"><i data-icon="LayoutDashboard"></i>Planner</a>
+        <a href="#guide"><i data-icon="BookOpen"></i>Guide</a>
+        <a href="#ideas"><i data-icon="Lightbulb"></i>Ideas</a>
+        <a href="#notes"><i data-icon="NotebookText"></i><span>Notes<span class="long"> &amp; sources</span></span></a>
+      </nav>
+      <div class="tools">
+        <button id="status" aria-label="Local saving information" title="About local saving"><i data-icon="CircleCheck"></i><span>Saved locally</span></button>
+        <button id="settings" class="icon-btn" aria-label="Project settings" title="Project settings"><i data-icon="Settings"></i></button>
+      </div>
+    </div>
+  </header>
+  <div id="warning" role="alert" class="wrap warning" hidden></div>
+  <noscript>Turn on JavaScript in your browser to use the planner and save your work.</noscript>
+  <main class="wrap" id="main" tabindex="-1">
+    <section id="planner" aria-labelledby="planner-title" class="view">
+      <div class="hero">
+        <div class="intro">
+          <h1 id="planner-title" tabindex="-1">Project <span class="accent">planner<svg width="100%" height="15" viewBox="0 0 200 15" aria-hidden="true" preserveAspectRatio="none"><path fill="#ffac37" d="M1 11Q74 -6 192 5Q204 8 196 10Q92 3 5 15Q-1 15 1 11Z"/></svg></span></h1>
+          <p>Break your project into small, manageable steps.</p>
+          <div class="actions">
+            <a href="#ideas" class="btn primary"><i data-icon="Lightbulb"></i>Browse ideas</a>
+            <a href="#guide" class="btn secondary"><i data-icon="BookOpen"></i>View guide</a>
+          </div>
+        </div>
+        <svg class="flight" viewBox="0 0 200 110" fill="none" aria-hidden="true">
+          <path stroke="#406b99" stroke-linecap="round" stroke-width="1.8" stroke-dasharray="5 6" d="M3 96C35 98 86 70 68 55C49 39 40 103 95 78Q121 65 139 41"/>
+          <g transform="translate(126 4) rotate(6 30 30)" stroke="#173c6b" stroke-width="2.3" stroke-linejoin="round">
+            <path d="M2 24 65 2 38 59 26 35Z" fill="#fff"/>
+            <path d="m26 35-2 18 10-9 31-42Z" fill="#81b5f0"/>
+            <path d="m24 53 4-12L65 2 26 35z" fill="#3169d9"/>
+            <path d="M28 41 65 2 45 56Z" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
+      <div class="columns">
+        <section class="card details" aria-labelledby="details-title">
+          <div class="card-head">
+            <span class="tile blue"><i data-icon="FolderOpen"></i></span>
+            <h2 id="details-title">Project details</h2>
+          </div>
+          <div class="fields">
+            <label for="project-title">Project title
+              <input id="project-title" type="text" placeholder="e.g. Solar-powered car" maxlength="140" autocomplete="off" data-field="title">
+            </label>
+            <div class="row">
+              <label for="subject">Subject
+                <input id="subject" type="text" placeholder="e.g. Science" maxlength="80" autocomplete="off" data-field="subject">
+              </label>
+              <label for="deadline">Deadline
+                <span class="datebox">
+                  <input id="deadline" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="when" data-field="deadline">
+                  <span class="date-placeholder" aria-hidden="true">Select date</span>
+                  <i data-icon="CalendarDays"></i>
+                </span>
+                <span id="when"></span>
+              </label>
+            </div>
+            <label for="goal">Project goal
+              <span class="textarea-wrap">
+                <textarea id="goal" rows="3" maxlength="500" placeholder="What do you want to achieve?" data-field="goal"></textarea>
+                <span class="count" id="char-count" aria-hidden="true">0 / 500</span>
+              </span>
+            </label>
+          </div>
+        </section>
+        <section class="card tasks" aria-labelledby="tasks-title">
+          <div class="card-head">
+            <span class="tile green"><i data-icon="ListChecks"></i></span>
+            <h2 id="tasks-title">Task checklist</h2>
+            <button id="add-task" class="btn compact"><i data-icon="Plus"></i>Add task</button>
+          </div>
+          <div class="progress-info"><span id="completed"></span><strong id="percentage"></strong></div>
+          <progress aria-label="Tasks completed" value="0" max="100" id="progress"></progress>
+          <ul id="task-list"></ul>
+          <div id="empty-tasks" class="empty" hidden><i data-icon="ListTodo"></i>
+            <h3>No tasks yet</h3><p>Add a task or start with the five guide steps.</p>
+            <button class="btn secondary" id="restore-tasks">Use starter tasks</button>
+          </div>
+          <p id="all-done" class="done-message" hidden><i data-icon="Trophy"></i>All tasks done. Great work!</p>
+        </section>
+      </div>
+      <aside class="tip">
+        <span class="bulb"><i data-icon="Lightbulb"></i></span>
+        <p><strong>Quick tip</strong> <span id="tip-text" aria-live="polite"></span></p>
+        <button id="tip-next" class="icon-btn" aria-label="Show another tip" title="Another tip"><i data-icon="RefreshCw"></i></button>
+      </aside>
+    </section>
+    <section id="guide" aria-labelledby="guide-title" class="view" hidden>
+      <div class="hero small">
+        <div class="intro"><h1 id="guide-title" tabindex="-1">Project guide</h1>
+          <p>Follow five steps from your first idea to presentation day.</p>
+        </div>
+      </div>
+      <div id="steps"></div>
+    </section>
+    <section id="ideas" aria-labelledby="ideas-title" class="view" hidden>
+      <div class="hero small">
+        <div class="intro"><h1 id="ideas-title" tabindex="-1">Project ideas</h1>
+          <p>Find a starting point and make it your own.</p>
+        </div>
+      </div>
+      <div class="library-tools">
+        <label class="search"><i data-icon="Search"></i><input id="query" type="search" placeholder="Search ideas by topic or subject" aria-label="Search ideas by topic or subject" autocomplete="off"></label>
+        <div id="filters" role="group" aria-label="Filter ideas by subject"></div>
+      </div>
+      <p id="results" role="status"></p>
+      <div id="idea-grid"></div>
+      <div id="no-results" class="card empty" hidden><i data-icon="Search"></i><h2>No ideas found</h2>
+        <p>Try a broader search or choose a different subject.</p><button class="btn secondary" id="clear-filters">Clear all filters</button>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="notes-title" class="view" hidden>
+      <div class="hero small">
+        <div class="intro"><h1 id="notes-title" tabindex="-1">Notes &amp; sources</h1>
+          <p>Keep your own thoughts and the references behind them together.</p>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="card notebook" aria-labelledby="notebook-title">
+          <div class="card-head"><span class="tile blue"><i data-icon="NotebookPen"></i></span><h2 id="notebook-title"><label for="notebook">My notes</label></h2></div>
+          <p class="muted">Write in your own words. Use quotation marks for exact phrases and credit the source.</p>
+          <textarea rows="10" id="notebook" data-field="notes" placeholder="What did you learn? What did you try? What will you do next?"></textarea>
+          <span id="words"></span>
+        </section>
+        <section class="card sources" aria-labelledby="sources-title">
+          <div class="card-head"><span class="tile purple"><i data-icon="BookMarked"></i></span><h2 id="sources-title">Sources</h2>
+            <button class="btn compact" id="add-source"><i data-icon="Plus"></i>Add source</button>
+          </div>
+          <p class="muted">Cite books, websites, interviews, images and data you use. Check your teacher’s citation style before submitting.</p>
+          <div class="empty" id="empty-sources"><i data-icon="BookOpen"></i><h3>No sources yet</h3><p>Add a reference as soon as you find something useful.</p></div>
+          <ul id="source-list"></ul>
+          <button class="btn secondary" id="copy" hidden><i data-icon="Copy"></i>Copy references</button>
+        </section>
+      </div>
+    </section>
+    <footer>
+      <button id="export"><i data-icon="Download"></i>Download project</button>
+      <button id="reset"><i data-icon="RotateCcw"></i>Reset project</button>
+    </footer>
+  </main>
+  <dialog aria-labelledby="modal-title" id="modal">
+    <div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" type="button" id="close" aria-label="Close dialog"><i data-icon="X"></i></button></div>
+    <form id="modal-form"></form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
